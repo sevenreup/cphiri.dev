@@ -11,16 +11,20 @@ const post = {
 };
 
 describe('SEO metadata', () => {
-	it.each(['/', '/resume', '/blog', '/art', '/presentations/recreational-programming'])(
-		'provides route-specific metadata and an absolute canonical for %s',
-		(path) => {
-			const seo = getPageSeo(path);
-			expect(seo.title).toContain('Christopher Phiri');
-			expect(seo.description.length).toBeGreaterThan(50);
-			expect(seo.canonical).toBe(`https://www.cphiri.dev${path}`);
-			expect(seo.noindex).toBe(false);
-		}
-	);
+	it.each([
+		'/',
+		'/resume',
+		'/blog',
+		'/art',
+		'/extensions',
+		'/presentations/recreational-programming'
+	])('provides route-specific metadata and an absolute canonical for %s', (path) => {
+		const seo = getPageSeo(path);
+		expect(seo.title).toContain('Christopher Phiri');
+		expect(seo.description.length).toBeGreaterThan(50);
+		expect(seo.canonical).toBe(`https://www.cphiri.dev${path}`);
+		expect(seo.noindex).toBe(false);
+	});
 	it('normalizes trailing slashes and never uses a supplied host as the canonical origin', () => {
 		expect(getPageSeo('/resume/').canonical).toBe('https://www.cphiri.dev/resume');
 		expect(getPageSeo('//example.com').canonical).toBe('https://www.cphiri.dev//example.com');

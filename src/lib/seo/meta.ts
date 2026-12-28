@@ -18,6 +18,11 @@ const pages: Record<string, { title: string; description: string }> = {
 		title: `${Config.title} | Art`,
 		description:
 			'Browse illustrations and digital artwork by Christopher Phiri, a software developer, UI/UX designer, and illustrator.'
+	},
+	'/extensions': {
+		title: `${Config.title} | Extensions`,
+		description:
+			'Extensions by Christopher Phiri for Mihon and Komikku on Android, with setup instructions for adding the extension store.'
 	}
 };
 
